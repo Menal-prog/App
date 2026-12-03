@@ -7,6 +7,12 @@ import { LandingView } from './components/LandingView.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { ProductDetailModal } from './components/ProductDetailModal.tsx';
 import { SupportChatView } from './components/SupportChatView.tsx';
+import {
+  COMPLAINT_CATEGORIES,
+  INITIAL_COMPLAINTS,
+  INITIAL_QUERIES,
+  QUERY_TOPICS,
+} from './data/storeData.ts';
 import type {
   BagItem,
   Complaint,
@@ -15,6 +21,45 @@ import type {
   Product,
   ViewId,
 } from './types.ts';
+
+function buildClientFallbackDashboard(complaints: Complaint[]): DashboardPayload {
+  const totalComplaints = complaints.length;
+  const openComplaints = complaints.filter((c) => c.status === 'Open').length;
+  const inReviewComplaints = complaints.filter((c) => c.status === 'In Review').length;
+  const resolvedComplaints = complaints.filter((c) => c.status === 'Resolved').length;
+  const resolutionRate =
+    totalComplaints > 0 ? Math.round((resolvedComplaints / totalComplaints) * 100) : 0;
+
+  return {
+    summary: {
+      totalQueries: INITIAL_QUERIES.length,
+      totalComplaints,
+      openComplaints,
+      inReviewComplaints,
+      resolvedComplaints,
+      resolutionRate,
+    },
+    categoryBreakdown: COMPLAINT_CATEGORIES.map((category) => {
+      const count = complaints.filter((c) => c.category === category).length;
+      return {
+        category,
+        count,
+        percentage: totalComplaints > 0 ? Math.round((count / totalComplaints) * 100) : 0,
+      };
+    }),
+    queryTopicBreakdown: QUERY_TOPICS.map((topic) => {
+      const count = INITIAL_QUERIES.filter((q) => q.topic === topic).length;
+      return {
+        topic,
+        count,
+        percentage:
+          INITIAL_QUERIES.length > 0 ? Math.round((count / INITIAL_QUERIES.length) * 100) : 0,
+      };
+    }),
+    complaints,
+    recentQueries: INITIAL_QUERIES,
+  };
+}
 
 export default function App() {
   const [activeView, setActiveView] = useState<ViewId>('home');
@@ -35,9 +80,11 @@ export default function App() {
       if (res.ok) {
         const data: DashboardPayload = await res.json();
         setDashboard(data);
+      } else {
+        setDashboard((prev) => prev ?? buildClientFallbackDashboard(INITIAL_COMPLAINTS));
       }
-    } catch (err) {
-      console.error('Failed to fetch dashboard data:', err);
+    } catch {
+      setDashboard((prev) => prev ?? buildClientFallbackDashboard(INITIAL_COMPLAINTS));
     } finally {
       setDashboardLoading(false);
     }
@@ -100,19 +147,35 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleComplaintCreated = (_complaint: Complaint) => {
+  const handleComplaintCreated = (complaint: Complaint) => {
+    setDashboard((prev) => {
+      if (!prev) return buildClientFallbackDashboard([complaint, ...INITIAL_COMPLAINTS]);
+      const exists = prev.complaints.some((c) => c.id === complaint.id);
+      if (exists) return prev;
+      return buildClientFallbackDashboard([complaint, ...prev.complaints]);
+    });
     void fetchDashboard();
   };
 
   const handleUpdateComplaintStatus = async (id: string, status: ComplaintStatus) => {
-    const res = await fetch(`/api/complaints/${id}`, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status }),
-    });
-    if (res.ok) {
-      await fetchDashboard();
+    try {
+      const res = await fetch(`/api/complaints/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status }),
+      });
+      if (res.ok) {
+        await fetchDashboard();
+        return;
+      }
+    } catch {
+      // Static fallback below if server API is absent
     }
+    setDashboard((prev) => {
+      if (!prev) return prev;
+      const updated = prev.complaints.map((c) => (c.id === id ? { ...c, status } : c));
+      return buildClientFallbackDashboard(updated);
+    });
   };
 
   const totalBagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
@@ -208,6 +271,13 @@ export default function App() {
             >
               Admin Dashboard
             </button>
+            <a
+              href="/api/download-zip"
+              download="stylenest-website.zip"
+              className="font-medium text-[#183D32] underline underline-offset-4 hover:text-[#122E25]"
+            >
+              Download Site (.zip)
+            </a>
           </div>
         </div>
       </footer>

@@ -7,7 +7,7 @@ import type {
   SupportQueryRecord,
 } from '../types.ts';
 
-export const HERO_IMAGE = '/src/assets/images/hero_stylenest_editorial_1795009440422.jpg';
+export const HERO_IMAGE = './src/assets/images/hero_stylenest_editorial_1795009440422.jpg';
 
 export const PRODUCT_CATEGORIES: ProductCategory[] = [
   'Outerwear',
@@ -51,7 +51,7 @@ export const PRODUCTS: Product[] = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     inStock: true,
     highlightTag: 'Signature Piece',
-    image: '/src/assets/images/prod_trench_coat_1795009440733.jpg',
+    image: './src/assets/images/prod_trench_coat_1795009440733.jpg',
   },
   {
     id: 'sn-02',
@@ -68,7 +68,7 @@ export const PRODUCTS: Product[] = [
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     inStock: true,
     highlightTag: 'Bestseller',
-    image: '/src/assets/images/prod_merino_knit_1795009439926.jpg',
+    image: './src/assets/images/prod_merino_knit_1795009439926.jpg',
   },
   {
     id: 'sn-03',
@@ -84,7 +84,7 @@ export const PRODUCTS: Product[] = [
     careInstructions: 'Gentle dry clean or steam refresh.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     inStock: true,
-    image: '/src/assets/images/prod_linen_blazer_1795009440310.jpg',
+    image: './src/assets/images/prod_linen_blazer_1795009440310.jpg',
   },
   {
     id: 'sn-04',
@@ -100,7 +100,7 @@ export const PRODUCTS: Product[] = [
     careInstructions: 'Wash cold inside out sparingly; hang dry.',
     sizes: ['28', '30', '32', '34', '36'],
     inStock: true,
-    image: '/src/assets/images/prod_selvedge_denim_1795009441398.jpg',
+    image: './src/assets/images/prod_selvedge_denim_1795009441398.jpg',
   },
   {
     id: 'sn-05',
@@ -117,7 +117,7 @@ export const PRODUCTS: Product[] = [
     sizes: ['XS', 'S', 'M', 'L'],
     inStock: true,
     highlightTag: 'Limited Run',
-    image: '/src/assets/images/prod_silk_slip_dress_1795009440999.jpg',
+    image: './src/assets/images/prod_silk_slip_dress_1795009440999.jpg',
   },
   {
     id: 'sn-06',
@@ -133,7 +133,7 @@ export const PRODUCTS: Product[] = [
     careInstructions: 'Machine wash cold gentle cycle, tumble dry low or line dry.',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     inStock: true,
-    image: '/src/assets/images/prod_oxford_shirt_1795009441666.jpg',
+    image: './src/assets/images/prod_oxford_shirt_1795009441666.jpg',
   },
   {
     id: 'sn-07',
@@ -149,7 +149,7 @@ export const PRODUCTS: Product[] = [
     careInstructions: 'Hand wash cold inside out or dry clean.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     inStock: true,
-    image: '/src/assets/images/prod_cashmere_cardigan_1795009441962.jpg',
+    image: './src/assets/images/prod_cashmere_cardigan_1795009441962.jpg',
   },
   {
     id: 'sn-08',
@@ -165,7 +165,7 @@ export const PRODUCTS: Product[] = [
     careInstructions: 'Dry clean only. Press on wool setting with cloth.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     inStock: true,
-    image: '/src/assets/images/prod_pleated_trousers_1795009442662.jpg',
+    image: './src/assets/images/prod_pleated_trousers_1795009442662.jpg',
   },
   {
     id: 'sn-09',
@@ -181,7 +181,7 @@ export const PRODUCTS: Product[] = [
     careInstructions: 'Machine wash cold with like colors, hang dry to preserve length.',
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     inStock: true,
-    image: '/src/assets/images/prod_organic_tee_1795009442361.jpg',
+    image: './src/assets/images/prod_organic_tee_1795009442361.jpg',
   },
   {
     id: 'sn-10',
@@ -198,7 +198,7 @@ export const PRODUCTS: Product[] = [
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     inStock: true,
     highlightTag: 'Atelier Craft',
-    image: '/src/assets/images/prod_wool_overcoat_1795009443411.jpg',
+    image: './src/assets/images/prod_wool_overcoat_1795009443411.jpg',
   },
   {
     id: 'sn-11',
@@ -214,7 +214,7 @@ export const PRODUCTS: Product[] = [
     careInstructions: 'Machine wash cold gentle, warm iron while slightly damp.',
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
     inStock: true,
-    image: '/src/assets/images/prod_poplin_midi_dress_1795009443532.jpg',
+    image: './src/assets/images/prod_poplin_midi_dress_1795009443532.jpg',
   },
   {
     id: 'sn-12',
@@ -230,7 +230,7 @@ export const PRODUCTS: Product[] = [
     careInstructions: 'Wipe with dry soft cloth; condition annually with neutral leather balm.',
     sizes: ['One Size'],
     inStock: true,
-    image: '/src/assets/images/prod_leather_tote_1795009444682.jpg',
+    image: './src/assets/images/prod_leather_tote_1795009444682.jpg',
   },
 ];
 

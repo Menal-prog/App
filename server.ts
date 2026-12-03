@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer as createViteServer } from 'vite';
@@ -163,6 +164,17 @@ async function startServer() {
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true, geminiConfigured: Boolean(ai) });
   });
+
+  const handleDownloadZip = (_req: express.Request, res: express.Response) => {
+    const zipPath = path.resolve(__dirname, 'exports', 'stylenest-website.zip');
+    if (!fs.existsSync(zipPath)) {
+      return res.status(404).json({ error: 'Website archive not generated yet.' });
+    }
+    res.download(zipPath, 'stylenest-website.zip');
+  };
+
+  app.get('/api/download-zip', handleDownloadZip);
+  app.get('/stylenest-website.zip', handleDownloadZip);
 
   app.get('/api/dashboard', (_req, res) => {
     res.json(buildDashboardPayload());
